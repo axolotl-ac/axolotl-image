@@ -8,7 +8,7 @@ The benchmark records origin request counts and transferred bytes.
 Run from the repository root:
 
 ```sh
-python benchmarks/imgproxy/run.py --axolotl-image ghcr.io/hiruneworks/hirune-image:0.3.0 --output target/benchmarks/baseline.json
+python benchmarks/imgproxy/run.py --axolotl-image ghcr.io/axolotl-ac/axolotl-image:0.5.0 --output target/benchmarks/baseline.json
 ```
 
 The tool builds a Python/Pillow client image. It compares existing service images.

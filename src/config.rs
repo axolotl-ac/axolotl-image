@@ -12,9 +12,7 @@ impl Settings {
         let mut limits = Limits::default();
         macro_rules! setting {
             ($field:ident,$name:literal) => {
-                if let Ok(value) = std::env::var($name)
-                    .or_else(|_| std::env::var($name.replacen("AXOLOTL_", "HIRUNE_", 1)))
-                {
+                if let Ok(value) = std::env::var($name) {
                     limits.$field = value
                         .parse()
                         .map_err(|_| anyhow::anyhow!(concat!("invalid ", $name)))?
@@ -41,7 +39,6 @@ impl Settings {
         setting!(child_cpu_seconds, "AXOLOTL_CHILD_CPU_SECONDS");
         limits.validate()?;
         let worker = std::env::var_os("AXOLOTL_WORKER")
-            .or_else(|| std::env::var_os("HIRUNE_WORKER"))
             .map(PathBuf::from)
             .unwrap_or(std::env::current_exe()?.with_file_name(if cfg!(windows) {
                 "image_worker.exe"
@@ -49,12 +46,10 @@ impl Settings {
                 "image_worker"
             }));
         let temp_root = std::env::var_os("AXOLOTL_TEMP_ROOT")
-            .or_else(|| std::env::var_os("HIRUNE_TEMP_ROOT"))
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir);
         Ok(Self {
             bind: std::env::var("AXOLOTL_BIND")
-                .or_else(|_| std::env::var("HIRUNE_BIND"))
                 .unwrap_or_else(|_| "0.0.0.0:8080".into())
                 .parse()?,
             limits,

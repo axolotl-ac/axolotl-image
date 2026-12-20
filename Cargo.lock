@@ -81,7 +81,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
 name = "application"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "hex",
  "schemars",
@@ -136,6 +136,41 @@ dependencies = [
  "dunce",
  "fs_extra",
  "pkg-config",
+]
+
+[[package]]
+name = "axolotl-image"
+version = "0.5.0"
+dependencies = [
+ "anyhow",
+ "application",
+ "axum",
+ "bytes",
+ "crc32fast",
+ "criterion",
+ "futures-util",
+ "gif",
+ "hex",
+ "http-body",
+ "http-body-util",
+ "image",
+ "image-codec",
+ "jsonschema",
+ "multer",
+ "png",
+ "reqwest",
+ "schemars",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "socket2",
+ "tempfile",
+ "tiff",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
 ]
 
 [[package]]
@@ -992,41 +1027,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 
 [[package]]
-name = "axolotl-image"
-version = "0.4.1"
-dependencies = [
- "anyhow",
- "application",
- "axum",
- "bytes",
- "crc32fast",
- "criterion",
- "futures-util",
- "gif",
- "hex",
- "http-body",
- "http-body-util",
- "image",
- "image-codec",
- "jsonschema",
- "multer",
- "png",
- "reqwest",
- "schemars",
- "serde",
- "serde_json",
- "sha2 0.11.3",
- "socket2",
- "tempfile",
- "tiff",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
 name = "http"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1264,7 +1264,7 @@ dependencies = [
 
 [[package]]
 name = "image-codec"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "application",
  "crc32fast",
@@ -3669,7 +3669,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "anyhow",
  "serde_json",

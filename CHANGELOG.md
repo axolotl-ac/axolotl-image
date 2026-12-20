@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Pull the AMD64 and ARM64 image from `ghcr.io/axolotl-ac/axolotl-image:0.5.0`.
+- Rename all processor settings from `HIRUNE_*` to `AXOLOTL_*` before upgrading. The old keys are no longer read.
+- Use the `axolotl-image` package and `axolotl_image` crate. HTTP routes and limits are unchanged.
+
 ## 0.4.1
 
 - Accept standard sRGB-compatible PNG `gAMA` and `cHRM` values without an `sRGB` or `iCCP` chunk.

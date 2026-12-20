@@ -7,7 +7,7 @@ The service needs no database or object storage.
 
 ## Run a published image
 
-First, confirm that the `v0.4.1` release workflow succeeded.
+First, confirm that the `v0.5.0` release workflow succeeded.
 Then run these commands from the repository root to pull and start its image:
 
 ```sh
@@ -15,11 +15,11 @@ docker compose -f deploy/compose.yml pull
 docker compose -f deploy/compose.yml up -d
 ```
 
-Configure new builds with `AXOLOTL_*`. They also accept legacy `HIRUNE_*` settings when the corresponding new key is absent. Compose maps the new settings to the legacy keys for 0.4.1.
+Use only `AXOLOTL_*` settings. Rename the environment keys before upgrading from 0.4.1.
 
-The default image is `ghcr.io/hiruneworks/hirune-image:0.4.1`.
+The default image is `ghcr.io/axolotl-ac/axolotl-image:0.5.0`.
 Set `AXOLOTL_IMAGE` to use another published version or the digest recorded in the release workflow summary.
-For exact image identity, prefer `ghcr.io/hiruneworks/hirune-image@sha256:...`.
+For exact image identity, prefer `ghcr.io/axolotl-ac/axolotl-image@sha256:...`.
 
 GHCR settings control package visibility.
 Before pulling a private package, run `docker login ghcr.io` with a credential that can read the package.
@@ -70,19 +70,19 @@ It uses the workflow's automatic `GITHUB_TOKEN`; no extra publishing secret is r
 This follows [GitHub's GHCR authentication model](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) and [Docker's image transfer workflow](https://docs.docker.com/build/ci/github-actions/share-image-jobs/).
 The workflow summary records the published registry digest.
 
-For version `0.4.1`, select the intended `main` commit after the version change has landed.
+For version `0.5.0`, select the intended `main` commit after the version change has landed.
 Run these commands from the repository root:
 
 ```sh
 git switch main
 git pull --ff-only
-git tag -a v0.4.1 -m "Release 0.4.1"
-git push origin v0.4.1
+git tag -a v0.5.0 -m "Release 0.5.0"
+git push origin v0.5.0
 ```
 
 The tag must be exactly `v` followed by `workspace.package.version` from `Cargo.toml`.
 The version must also be a valid Docker tag. Cargo build metadata with `+` is rejected.
-The Git tag `v0.4.1` publishes the image tag `:0.4.1`.
+The Git tag `v0.5.0` publishes the image tag `:0.5.0`.
 The workflow publishes both Linux platforms in the versioned index. It does not publish a `latest` alias.
 Branch pushes, pull requests, and `workflow_dispatch` run checks without publishing an image.
 

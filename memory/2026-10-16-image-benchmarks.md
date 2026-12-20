@@ -10,7 +10,7 @@ The wrapper does not implement the service's full policy for hostile input or OS
 Astra found that floating-point scaling and floor could turn 22→15 into 14.
 Integer geometry and a regression test corrected that case.
 The tool checks source, recipe, and output hashes, actual WebP structure, and independently expected dimensions.
-It also checks cycle duration, loops, and exact Hirune frame counts.
+It also checks cycle duration, loops, and exact Axolotl frame counts.
 Validation occurs after batch timing. Failed responses do not count as success.
 CPU accumulates in a new cgroup for each scenario. `memory.peak` includes tmpfs and startup.
 The run used shared developer hardware, different native versions, and different resize filters.
@@ -18,7 +18,7 @@ Those conditions do not support a universal performance or quality claim.
 
 The results in `benchmarks/results/2026-10-16` contain 480 measured requests and 72 warmups. All succeeded.
 Sharp was faster on the opaque lossy PNG with one output. Four opaque outputs were close.
-Hirune was faster on these alpha, animation, ICC, and lossless fixtures, with lower memory peaks in this run.
+Axolotl was faster on these alpha, animation, ICC, and lossless fixtures, with lower memory peaks in this run.
 This synthetic local comparison does not establish production acceptance.
 Five short Windows Criterion measurements separately checked the component benchmark configuration.
 

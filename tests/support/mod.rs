@@ -1,13 +1,13 @@
 #![allow(dead_code)]
 use application::images::{Limits, Manifest};
-use bytes::Bytes;
-use futures_util::stream;
-use hirune_image::{
+use axolotl_image::{
     bootstrap::{Application, bootstrap},
     config::Settings,
     http::build_router,
     runtime,
 };
+use bytes::Bytes;
+use futures_util::stream;
 use reqwest::{
     Client,
     multipart::{Form, Part},

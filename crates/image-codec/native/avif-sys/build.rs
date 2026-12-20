@@ -24,7 +24,7 @@ fn main() {
     let build_mode = BuildMode::from_env();
 
     emit_rerun_env(ENV_CMAKE);
-    emit_rerun_env("HIRUNE_NATIVE_SOURCE_CACHE");
+    emit_rerun_env("AXOLOTL_NATIVE_SOURCE_CACHE");
     emit_rerun_env(ENV_PREBUILT_ONLY);
     emit_rerun_env(ENV_NO_PREBUILT);
     emit_rerun_env(ENV_PREBUILT_BASE_URL);
@@ -177,7 +177,7 @@ fn download_and_unpack_to(
         "libaom" => "19e45a5a7192d690565229983dad900e76b513a02306c12053fb9a262cbeca7d",
         _ => return Err("unknown native source archive".into()),
     };
-    let cache = env::var_os("HIRUNE_NATIVE_SOURCE_CACHE").map(PathBuf::from).unwrap_or_else(|| scratch_root.to_path_buf());
+    let cache = env::var_os("AXOLOTL_NATIVE_SOURCE_CACHE").map(PathBuf::from).unwrap_or_else(|| scratch_root.to_path_buf());
     fs::create_dir_all(&cache).map_err(|e| e.to_string())?;
     let archive_path = cache.join(format!("{package}-{expected}.tar.gz"));
     let unpack_dir = scratch_root.join(format!("{package}-unpack"));

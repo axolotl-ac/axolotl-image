@@ -11,7 +11,7 @@ import uuid
 from verify_response import verify
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = os.environ.get("HIRUNE_TEST_IMAGE", "hirune-image:local")
+IMAGE = os.environ.get("AXOLOTL_TEST_IMAGE", "axolotl-image:local")
 CLIENT_IMAGE = "python:3.14-slim"
 
 def command(*args, capture=False):
@@ -69,8 +69,8 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--client":
         print(json.dumps(http_checks(sys.argv[2])))
         return
-    name = "hirune-image-verify-" + uuid.uuid4().hex[:12]
-    profile = os.environ.get("HIRUNE_VERIFY_PROFILE", "default")
+    name = "axolotl-image-verify-" + uuid.uuid4().hex[:12]
+    profile = os.environ.get("AXOLOTL_VERIFY_PROFILE", "default")
     assert profile in ("default", "large")
     settings = {}
     if profile == "large":
@@ -78,11 +78,11 @@ def main():
             if line and not line.startswith("#"):
                 key, value = line.split("=", 1)
                 settings[key] = value
-    memory = settings.get("HIRUNE_CONTAINER_MEMORY", "1g")
+    memory = settings.get("AXOLOTL_CONTAINER_MEMORY", "1g")
     memory_bytes = int(memory[:-1]) * {"g": 1 << 30, "m": 1 << 20}[memory[-1]]
-    tmpfs = settings.get("HIRUNE_TMPFS_SIZE", "512m")
-    environment = [item for key, value in settings.items() if not key.startswith("HIRUNE_CONTAINER_") and key != "HIRUNE_TMPFS_SIZE" for item in ("--env", f"{key}={value}")]
-    if os.environ.get("HIRUNE_SKIP_BUILD") != "1":
+    tmpfs = settings.get("AXOLOTL_TMPFS_SIZE", "512m")
+    environment = [item for key, value in settings.items() if not key.startswith("AXOLOTL_CONTAINER_") and key != "AXOLOTL_TMPFS_SIZE" for item in ("--env", f"{key}={value}")]
+    if os.environ.get("AXOLOTL_SKIP_BUILD") != "1":
         command("docker", "build", "--file", "compose/production/app/Dockerfile", "--tag", IMAGE, ".")
     command("docker", "pull", CLIENT_IMAGE)
     command("docker", "network", "create", "--internal", name)
@@ -90,19 +90,19 @@ def main():
         command("docker", "run", "--detach", "--name", name, "--network", name,
                 "--read-only", "--tmpfs", f"/tmp:rw,noexec,nosuid,size={tmpfs},mode=1777",
                 "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true",
-                "--memory", memory, "--memory-swap", memory, "--cpus", settings.get("HIRUNE_CONTAINER_CPUS", "2"), "--pids-limit", settings.get("HIRUNE_CONTAINER_PIDS", "64"), *environment, IMAGE)
+                "--memory", memory, "--memory-swap", memory, "--cpus", settings.get("AXOLOTL_CONTAINER_CPUS", "2"), "--pids-limit", settings.get("AXOLOTL_CONTAINER_PIDS", "64"), *environment, IMAGE)
         verification = json.loads(command("docker", "run", "--rm", "--network", name, "--read-only",
                       "--mount", f"type=bind,source={ROOT},target=/work,readonly", "--workdir", "/work",
                       "--env", "PYTHONDONTWRITEBYTECODE=1", CLIENT_IMAGE,
                       "python", "scripts/verify_container.py", "--client", f"http://{name}:8080", capture=True))
         capability = verification["capability"]
-        expected_build = os.environ.get("HIRUNE_EXPECT_BUILD_ID")
+        expected_build = os.environ.get("AXOLOTL_EXPECT_BUILD_ID")
         if profile == "large":
-            assert capability["limits"]["output_bytes"] == int(settings["HIRUNE_OUTPUT_BYTES"])
-            assert capability["limits"]["working_bytes"] == int(settings["HIRUNE_WORKING_BYTES"])
-            assert capability["limits"]["child_memory_bytes"] == int(settings["HIRUNE_CHILD_MEMORY_BYTES"])
-            assert capability["limits"]["child_cpu_seconds"] == int(settings["HIRUNE_CHILD_CPU_SECONDS"])
-            assert capability["limits"]["outputs"] == int(settings["HIRUNE_OUTPUTS"])
+            assert capability["limits"]["output_bytes"] == int(settings["AXOLOTL_OUTPUT_BYTES"])
+            assert capability["limits"]["working_bytes"] == int(settings["AXOLOTL_WORKING_BYTES"])
+            assert capability["limits"]["child_memory_bytes"] == int(settings["AXOLOTL_CHILD_MEMORY_BYTES"])
+            assert capability["limits"]["child_cpu_seconds"] == int(settings["AXOLOTL_CHILD_CPU_SECONDS"])
+            assert capability["limits"]["outputs"] == int(settings["AXOLOTL_OUTPUTS"])
         if expected_build:
             assert capability["processor"]["build_id"].split(":", 1)[0] == expected_build
         uid = command("docker", "exec", name, "id", "-u", capture=True).strip()

@@ -14,29 +14,29 @@ See [operator budgets](../docs/operations.md) for memory, tmpfs, and container s
 
 | Variable | Purpose |
 | --- | --- |
-| `HIRUNE_BIND` | API listen address. |
-| `HIRUNE_WORKER` | Path to the worker executable, controlled by the operator. |
-| `HIRUNE_TEMP_ROOT` | Filesystem directory for temporary request data. |
+| `AXOLOTL_BIND` | API listen address. |
+| `AXOLOTL_WORKER` | Path to the worker executable, controlled by the operator. |
+| `AXOLOTL_TEMP_ROOT` | Filesystem directory for temporary request data. |
 | `RUST_LOG` | Logging configuration. |
 
 ## Request and image budgets
 
 | Variables | Scope |
 | --- | --- |
-| `HIRUNE_SOURCE_BYTES`, `HIRUNE_REQUEST_BYTES`, `HIRUNE_RECIPE_BYTES` | Source, full request, and recipe byte limits. |
-| `HIRUNE_INPUT_DIMENSION`, `HIRUNE_CANVAS_PIXELS` | Maximum source side length and canvas pixel count. |
-| `HIRUNE_FRAMES`, `HIRUNE_TOTAL_FRAME_PIXELS` | Frame count and the sum of frame pixels. |
-| `HIRUNE_DECODED_BYTES`, `HIRUNE_WORKING_BYTES` | Cumulative decoded work and the live pixel plan. No raw frame files are stored. |
-| `HIRUNE_DURATION_MS` | Duration of one animation cycle. |
-| `HIRUNE_OUTPUTS`, `HIRUNE_OUTPUT_BYTES`, `HIRUNE_OUTPUT_DIMENSION` | Output count, total encoded bytes, and maximum requested side length. |
-| `HIRUNE_CONCURRENCY` | Maximum admitted requests. |
-| `HIRUNE_DEADLINE_MS`, `HIRUNE_IDLE_MS` | Absolute wall deadline and idle timeout. |
-| `HIRUNE_CHILD_MEMORY_BYTES` | Linux child address-space limit. |
-| `HIRUNE_CHILD_CPU_SECONDS` | Linux child CPU time, independent of the wall deadline. |
+| `AXOLOTL_SOURCE_BYTES`, `AXOLOTL_REQUEST_BYTES`, `AXOLOTL_RECIPE_BYTES` | Source, full request, and recipe byte limits. |
+| `AXOLOTL_INPUT_DIMENSION`, `AXOLOTL_CANVAS_PIXELS` | Maximum source side length and canvas pixel count. |
+| `AXOLOTL_FRAMES`, `AXOLOTL_TOTAL_FRAME_PIXELS` | Frame count and the sum of frame pixels. |
+| `AXOLOTL_DECODED_BYTES`, `AXOLOTL_WORKING_BYTES` | Cumulative decoded work and the live pixel plan. No raw frame files are stored. |
+| `AXOLOTL_DURATION_MS` | Duration of one animation cycle. |
+| `AXOLOTL_OUTPUTS`, `AXOLOTL_OUTPUT_BYTES`, `AXOLOTL_OUTPUT_DIMENSION` | Output count, total encoded bytes, and maximum requested side length. |
+| `AXOLOTL_CONCURRENCY` | Maximum admitted requests. |
+| `AXOLOTL_DEADLINE_MS`, `AXOLOTL_IDLE_MS` | Absolute wall deadline and idle timeout. |
+| `AXOLOTL_CHILD_MEMORY_BYTES` | Linux child address-space limit. |
+| `AXOLOTL_CHILD_CPU_SECONDS` | Linux child CPU time, independent of the wall deadline. |
 
 ## Container and build settings
 
-`HIRUNE_CONTAINER_MEMORY`, `HIRUNE_TMPFS_SIZE`, `HIRUNE_CONTAINER_CPUS`, and `HIRUNE_CONTAINER_PIDS` configure the Compose container.
+`AXOLOTL_CONTAINER_MEMORY`, `AXOLOTL_TMPFS_SIZE`, `AXOLOTL_CONTAINER_CPUS`, and `AXOLOTL_CONTAINER_PIDS` configure the Compose container.
 
-`HIRUNE_BUILD_ID` is set at compile time. It does not come from a caller or runtime request.
+`AXOLOTL_BUILD_ID` is set at compile time. It does not come from a caller or runtime request.
 An ordinary local build uses `development` as that part of its build identity.

@@ -1,7 +1,7 @@
 # Requirements
 
-Hirune Image is a standalone Rust/Axum image microservice.
-It starts from a complete copy of Hirune Axum Kit.
+Axolotl Image is a standalone Rust/Axum image microservice.
+It starts from a complete copy of Axolotl Axum Kit.
 Preserve the template's layout by responsibility, explicit types, thin handlers, documents, and test conventions.
 
 Accept image bytes and a recipe within configured limits.

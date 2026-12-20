@@ -78,7 +78,7 @@ pub fn openapi_document() -> Value {
     ] {
         responses.insert(status.into(),json!({"description":description,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Error"}}}}));
     }
-    json!({"openapi":"3.1.0","info":{"title":"Hirune Image","version":env!("CARGO_PKG_VERSION")},
+    json!({"openapi":"3.1.0","info":{"title":"Axolotl Image","version":env!("CARGO_PKG_VERSION")},
         "paths":{
             "/health/live":{"get":{"responses":{"204":{"description":"The API process is running."}}}},
             "/health/ready":{"get":{"responses":{"204":{"description":"The service is ready."},"503":{"description":"The service is shutting down or unavailable."}}}},

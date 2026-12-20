@@ -2,7 +2,7 @@
 
 ## Changes
 
-Imported the complete tracked Hirune Axum Kit source from `f93f0b6fbcafcfa884510fa5c581e60fb15978f5` in local commit `f7872c4`.
+Imported the complete tracked Axolotl Axum Kit source from `f93f0b6fbcafcfa884510fa5c581e60fb15978f5` in local commit `f7872c4`.
 Adapted its layout and conventions for the image microservice. Reference repositories stayed unchanged.
 Removed unrelated authentication, Cedar, database, queue, mail, and storage features.
 

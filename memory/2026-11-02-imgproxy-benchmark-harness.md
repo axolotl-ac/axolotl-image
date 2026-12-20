@@ -3,7 +3,7 @@
 ## Changes
 
 Add a Docker benchmark for complete image-variant work units.
-The harness compares existing Hirune and imgproxy OSS v4.0.20 images.
+The harness compares existing Axolotl and imgproxy OSS v4.0.20 images.
 It pins the imgproxy registry digest and records both service image identities.
 It gives both services the same CPU, memory, filesystem, user, and process-count limits.
 The Python/Pillow client and in-memory fixture origin run in a separate container.
@@ -11,7 +11,7 @@ The Python/Pillow client and in-memory fixture origin run in a separate containe
 The inputs include a fixed NASA photo, progressive and EXIF variants, transparent PNG, and a 60-frame animation.
 Output side limits are 384, 192, 96, and 48 pixels.
 Each input requires actual resizing. The report retains source hashes and generator provenance.
-One Hirune POST produces all sizes. imgproxy uses one URL per size.
+One Axolotl POST produces all sizes. imgproxy uses one URL per size.
 The report records attempted HTTP requests and origin download counts and bytes.
 
 The accurate imgproxy profile enables linear colorspace and disables shrink-on-load.
@@ -32,8 +32,8 @@ Astra reviewed the experiment design and first implementation.
 The review led to a CPU batch-completion handshake, failed-scenario retention, alternating provider order, and stronger visual checks.
 Validation checks alpha regions, orientation markers, all animation frame markers, delays, loops, and full output decoding.
 It runs outside the timed batch and after the host reads service CPU.
-Hirune's production-side verification remains part of its measured work.
-The benchmark records imgproxy's generated EXIF without weakening Hirune's metadata-free contract.
+Axolotl's production-side verification remains part of its measured work.
+The benchmark records imgproxy's generated EXIF without weakening Axolotl's metadata-free contract.
 
 ## Validation
 
@@ -41,7 +41,7 @@ The benchmark records imgproxy's generated EXIF without weakening Hirune's metad
 - All 20 Docker smoke scenarios passed: five inputs, one or four outputs, and two providers.
 - Four additional smoke scenarios passed for an eight-width output profile with photo and animation inputs.
 - Smoke runs used one measured request per scenario. They validate the harness, not performance conclusions.
-- An intentional request for the unsupported preview option against Hirune 0.3.0 failed with HTTP 400.
+- An intentional request for the unsupported preview option against Axolotl 0.3.0 failed with HTTP 400.
 - The harness retained that scenario as failed at the warmup stage and marked the report incomplete.
 - Temporary scenario containers and networks were removed.
 

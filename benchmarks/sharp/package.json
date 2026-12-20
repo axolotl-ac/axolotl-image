@@ -1,5 +1,5 @@
 {
-  "name": "hirune-image-sharp-benchmark",
+  "name": "axolotl-image-sharp-benchmark",
   "private": true,
   "type": "module",
   "scripts": { "start": "node server.mjs", "test": "node --test pipeline.test.mjs" },

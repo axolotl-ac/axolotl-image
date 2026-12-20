@@ -112,7 +112,7 @@ async fn processing_deadline_kills_reaps_then_releases() {
     } else {
         "controlled"
     });
-    let mut app = hirune_image::bootstrap::bootstrap((*server.app.settings).clone())
+    let mut app = axolotl_image::bootstrap::bootstrap((*server.app.settings).clone())
         .await
         .unwrap();
     app.settings = Arc::new(settings);
@@ -138,7 +138,7 @@ async fn controlled_server(deadline_ms: u64) -> (Server, tempfile::TempDir) {
         ..Limits::default()
     })
     .await;
-    let mut app = hirune_image::bootstrap::bootstrap((*base.app.settings).clone())
+    let mut app = axolotl_image::bootstrap::bootstrap((*base.app.settings).clone())
         .await
         .unwrap();
     let temp = tempfile::tempdir().unwrap();

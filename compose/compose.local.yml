@@ -1,6 +1,6 @@
 services:
   image:
-    image: hirune-image:local
+    image: axolotl-image:local
     build:
       context: ..
       dockerfile: compose/production/app/Dockerfile

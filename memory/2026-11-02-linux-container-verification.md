@@ -21,18 +21,18 @@ Do not publish an image or deploy a service in this verification.
 
 ## Validation
 
-The [Linux CI verification job](https://github.com/HiruneWorks/hirune-image/actions/runs/41318220141/job/124882697587) passed for implementation commit `00e785c`.
+The [Linux CI verification job](https://github.com/axolotl-ac/axolotl-image/actions/runs/41318220141/job/124882697587) passed for implementation commit `00e785c`.
 It ran formatting, Clippy with warnings denied, all workspace tests, and generated-contract drift checks.
 The 14 format tests passed on Linux.
 `actual_native_memory_and_cpu_fences_reap_and_recover` also passed.
 That test checks actual address-space and CPU exhaustion, child exit, cleanup, and recovery for the next request.
 The container verifier's Python syntax check passed locally.
 
-The [CI container job](https://github.com/HiruneWorks/hirune-image/actions/runs/41318220141/job/124883511702) also passed both runtime profiles for `00e785c`.
+The [CI container job](https://github.com/axolotl-ac/axolotl-image/actions/runs/41318220141/job/124883511702) also passed both runtime profiles for `00e785c`.
 The publication job was skipped because this was a branch push.
 
 Local Docker Engine 28.3.3 built the production Linux image successfully.
-The local tag is `hirune-image:streaming-variants-00e785c`.
+The local tag is `axolotl-image:streaming-variants-00e785c`.
 The image ID is `sha256:0ed8606ade976bea143f83559ecb2a2cb83376dcd44f34a172aee5e327f915c3`.
 Its reported build ID starts with the full implementation commit SHA.
 

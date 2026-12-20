@@ -1,4 +1,4 @@
-use hirune_image::contracts;
+use axolotl_image::contracts;
 use serde_json::{Value, json};
 #[test]
 fn generated_schemas_validate_examples_and_openapi_references_resolve() {

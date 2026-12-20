@@ -68,7 +68,7 @@ pub fn response(
     shutdown: CancellationToken,
     connection: Option<Connection>,
 ) -> Result<Response<Body>> {
-    let boundary = format!("hirune-{request_id}");
+    let boundary = format!("axolotl-{request_id}");
     let mut chunks = VecDeque::new();
     let manifest = serde_json::to_vec(&prepared.manifest).map_err(|_| Error::InternalError)?;
     chunks.push_back(Bytes::from(format!("--{boundary}\r\nContent-Type: application/json\r\nContent-ID: <manifest>\r\nContent-Length: {}\r\n\r\n",manifest.len())));

@@ -46,7 +46,7 @@ async fn raised_limits_reach_http_codec_schemas_and_independent_verifier() {
             encoder.write_frame(&frame).unwrap();
         }
     }
-    let documents = hirune_image::contracts::documents();
+    let documents = axolotl_image::contracts::documents();
     for (source, sizes) in [
         (png(8192, 1), vec![(8192, 1); 5]),
         (animation, vec![(1, 1)]),

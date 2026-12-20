@@ -1,4 +1,4 @@
-"""Compare Hirune and the independent Node/Sharp HTTP baseline with the same Docker resource limits."""
+"""Compare Axolotl and the independent Node/Sharp HTTP baseline with the same Docker resource limits."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -69,7 +69,7 @@ def validate_workload(manifest, case, recipe, provider):
         assert actual["duration_ms"] == (1100 if name == "animation" else 0), "cycle duration changed"
         assert actual["loop_count"] == (2 if name == "animation" else 1), "loop count changed"
         assert 1 <= actual["frame_count"] <= (3 if name == "animation" else 1)
-        if provider == "hirune":
+        if provider == "axolotl":
             assert actual["frame_count"] == (3 if name == "animation" else 1)
 
 def client(args):
@@ -85,7 +85,7 @@ def client(args):
     source = source_for(args.case)
     recipe = recipe_for(int(args.case.split("/")[1]), args.mode, args.quality, args.effort)
     raw_recipe = json.dumps(recipe, separators=(",", ":")).encode()
-    boundary = "hirune-benchmark"
+    boundary = "axolotl-benchmark"
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="fixture"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode() + source +
             f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="recipe"\r\nContent-Type: application/json\r\n\r\n'.encode() + raw_recipe + f"\r\n--{boundary}--\r\n".encode())
     def send(_):
@@ -96,7 +96,7 @@ def client(args):
         except (OSError, urllib.error.URLError) as error:
             return (time.perf_counter() - started) * 1000, None, str(error)
     def validate(payload):
-        manifest = verify(payload, source, raw_recipe, info if args.provider == "hirune" else None)
+        manifest = verify(payload, source, raw_recipe, info if args.provider == "axolotl" else None)
         validate_workload(manifest, args.case, recipe, args.provider)
         return [{"id": o["id"], "bytes": o["byte_size"], **{k: o[k] for k in ("width", "height", "frame_count", "duration_ms", "loop_count")}} for o in manifest["outputs"]]
     for i in range(args.warmup):
@@ -150,7 +150,7 @@ def main():
     parser.add_argument("--skip-build", action="store_true")
     parser.add_argument("--client", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--base", help=argparse.SUPPRESS)
-    parser.add_argument("--provider", choices=("hirune", "sharp"), help=argparse.SUPPRESS)
+    parser.add_argument("--provider", choices=("axolotl", "sharp"), help=argparse.SUPPRESS)
     parser.add_argument("--case", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.iterations < 1 or args.warmup < 0:
@@ -159,19 +159,19 @@ def main():
         client(args)
         return
     if not args.skip_build:
-        run("docker", "build", "-f", "compose/production/app/Dockerfile", "-t", "hirune-image:benchmark", ".", capture=False)
-        run("docker", "build", "-f", "benchmarks/sharp/Dockerfile", "-t", "hirune-sharp:benchmark", ".", capture=False)
+        run("docker", "build", "-f", "compose/production/app/Dockerfile", "-t", "axolotl-image:benchmark", ".", capture=False)
+        run("docker", "build", "-f", "benchmarks/sharp/Dockerfile", "-t", "axolotl-sharp:benchmark", ".", capture=False)
     run("docker", "pull", CLIENT, capture=False)
     name = "image-bench-" + uuid.uuid4().hex[:12]
     report = {"schema_version": 1, "host": platform.platform(), "docker": json.loads(run("docker", "info", "--format", "{{json .}}"))["ServerVersion"],
-              "hirune_commit": run("git", "rev-parse", "HEAD").strip(), "hirune_dirty": bool(run("git", "status", "--porcelain").strip()),
+              "axolotl_commit": run("git", "rev-parse", "HEAD").strip(), "axolotl_dirty": bool(run("git", "status", "--porcelain").strip()),
               "cpus": args.cpus, "memory": args.memory, "tmpfs": "512m", "cpu_scope": "fresh service cgroup cumulative CPU from startup through warmup, measurement and validation", "results": []}
     run("docker", "network", "create", "--internal", name)
     try:
         for case in args.cases:
-            for provider in ("hirune", "sharp"):
-                image = "hirune-image:benchmark" if provider == "hirune" else "hirune-sharp:benchmark"
-                environment = ["HIRUNE_CONCURRENCY=" + str(args.concurrency)] if provider == "hirune" else ["REQUEST_CONCURRENCY=" + str(args.concurrency), "SHARP_CONCURRENCY=1", "VIPS_CONCURRENCY=1"]
+            for provider in ("axolotl", "sharp"):
+                image = "axolotl-image:benchmark" if provider == "axolotl" else "axolotl-sharp:benchmark"
+                environment = ["AXOLOTL_CONCURRENCY=" + str(args.concurrency)] if provider == "axolotl" else ["REQUEST_CONCURRENCY=" + str(args.concurrency), "SHARP_CONCURRENCY=1", "VIPS_CONCURRENCY=1"]
                 run("docker", "run", "-d", "--name", name, "--network", name, "--read-only", "--tmpfs", "/tmp:rw,noexec,nosuid,size=512m,mode=1777", "--cap-drop", "ALL", "--security-opt", "no-new-privileges:true", "--memory", args.memory, "--memory-swap", args.memory, "--cpus", args.cpus, "--pids-limit", "64", *[item for value in environment for item in ("-e", value)], image)
                 try:
                     result = json.loads(run("docker", "run", "--rm", "--network", name, "--read-only", "--mount", f"type=bind,source={ROOT},target=/work,readonly", "-w", "/work", "-e", "PYTHONDONTWRITEBYTECODE=1", CLIENT, "python", "scripts/benchmark_services.py", "--client", "--base", f"http://{name}:8080", "--provider", provider, "--case", case, "--iterations", str(args.iterations), "--warmup", str(args.warmup), "--concurrency", str(args.concurrency), "--quality", str(args.quality), "--effort", str(args.effort), "--mode", args.mode))

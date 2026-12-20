@@ -1,6 +1,6 @@
 # Deployment
 
-Hirune Image is a synchronous Docker service.
+Axolotl Image is a synchronous Docker service.
 The caller sends source bytes and a recipe over HTTP. The service returns verified WebP parts.
 The caller owns authentication, persistent storage, retries, and publication.
 The service needs no database or object storage.
@@ -15,8 +15,10 @@ docker compose -f deploy/compose.yml pull
 docker compose -f deploy/compose.yml up -d
 ```
 
+Configure new builds with `AXOLOTL_*`. They also accept legacy `HIRUNE_*` settings when the corresponding new key is absent. Compose maps the new settings to the legacy keys for 0.4.1.
+
 The default image is `ghcr.io/hiruneworks/hirune-image:0.4.1`.
-Set `HIRUNE_IMAGE` to use another published version or the digest recorded in the release workflow summary.
+Set `AXOLOTL_IMAGE` to use another published version or the digest recorded in the release workflow summary.
 For exact image identity, prefer `ghcr.io/hiruneworks/hirune-image@sha256:...`.
 
 GHCR settings control package visibility.

@@ -12,15 +12,15 @@ Values ending in `_BYTES` use integer bytes. Values ending in `_MS` use integer 
 
 | Setting | Purpose | Default |
 | --- | --- | --- |
-| `HIRUNE_OUTPUTS` | Maximum outputs in one recipe | 4 |
-| `HIRUNE_OUTPUT_BYTES` | Total encoded WebP bytes across outputs | 33554432 |
-| `HIRUNE_OUTPUT_DIMENSION` | Maximum requested output side in pixels | 4096 |
-| `HIRUNE_WORKING_BYTES` | Base working pixel plan; APNG and coded HEIC have additional checks | 268435456 |
-| `HIRUNE_DECODED_BYTES` | Total decoded RGBA bytes across source frames | 268435456 |
-| `HIRUNE_CHILD_MEMORY_BYTES` | Linux child virtual address space (`RLIMIT_AS`) | 805306368 |
-| `HIRUNE_CHILD_CPU_SECONDS` | Linux child CPU seconds (`RLIMIT_CPU`) | 60 |
-| `HIRUNE_CONCURRENCY` | Admitted requests, from upload through delivery | 1 |
-| `HIRUNE_DEADLINE_MS` | Absolute wall time through delivery on the server | 60000 |
+| `AXOLOTL_OUTPUTS` | Maximum outputs in one recipe | 4 |
+| `AXOLOTL_OUTPUT_BYTES` | Total encoded WebP bytes across outputs | 33554432 |
+| `AXOLOTL_OUTPUT_DIMENSION` | Maximum requested output side in pixels | 4096 |
+| `AXOLOTL_WORKING_BYTES` | Base working pixel plan; APNG and coded HEIC have additional checks | 268435456 |
+| `AXOLOTL_DECODED_BYTES` | Total decoded RGBA bytes across source frames | 268435456 |
+| `AXOLOTL_CHILD_MEMORY_BYTES` | Linux child virtual address space (`RLIMIT_AS`) | 805306368 |
+| `AXOLOTL_CHILD_CPU_SECONDS` | Linux child CPU seconds (`RLIMIT_CPU`) | 60 |
+| `AXOLOTL_CONCURRENCY` | Admitted requests, from upload through delivery | 1 |
+| `AXOLOTL_DEADLINE_MS` | Absolute wall time through delivery on the server | 60000 |
 
 Set the request envelope budget to at least `source_bytes + recipe_bytes + 1024`.
 Actual multipart overhead also counts toward the envelope.
@@ -46,17 +46,17 @@ The semaphore API's numeric representation limits concurrency. There is no fixed
 
 The worker processes each display frame through all requested sizes before it advances.
 It keeps compressed output chunks for every size and writes no raw frame spool.
-`HIRUNE_DECODED_BYTES` limits cumulative work across frames. It is not a live-memory measurement.
-`HIRUNE_WORKING_BYTES` limits the pixel plan and the JPEG XL tracked allocator.
+`AXOLOTL_DECODED_BYTES` limits cumulative work across frames. It is not a live-memory measurement.
+`AXOLOTL_WORKING_BYTES` limits the pixel plan and the JPEG XL tracked allocator.
 The base plan uses 20 bytes per display pixel. APNG reserves 48 bytes per display pixel.
 HEIC also checks every coded SPS and the total coded tile/alpha plan before crop.
 Decoder reference and parsing data, temporary encoder buffers, and all compressed outputs still use memory.
 
-Set `HIRUNE_TEMP_ROOT` to choose the request filesystem.
+Set `AXOLOTL_TEMP_ROOT` to choose the request filesystem.
 It stores the compressed input, completed encoded outputs, and control files.
 The Compose profile mounts `/tmp` as tmpfs. **tmpfs uses container RAM.**
 Operators can also use a disk-backed directory.
-Version 0.3.0 removed `HIRUNE_SPOOL_BYTES`; it no longer controls any allocation.
+Version 0.3.0 removed `AXOLOTL_SPOOL_BYTES`; it no longer controls any allocation.
 
 The working pixel plan does not measure heap memory or resident memory (RSS).
 `RLIMIT_AS` limits each child's virtual address space, including libraries and native allocations.
@@ -72,10 +72,10 @@ A container limit that is too small can cause the service process to be killed.
 
 Use these Compose settings to configure the enclosing container:
 
-- `HIRUNE_CONTAINER_MEMORY`: container memory limit.
-- `HIRUNE_TMPFS_SIZE`: maximum tmpfs size.
-- `HIRUNE_CONTAINER_CPUS`: CPU quota.
-- `HIRUNE_CONTAINER_PIDS`: process count limit.
+- `AXOLOTL_CONTAINER_MEMORY`: container memory limit.
+- `AXOLOTL_TMPFS_SIZE`: maximum tmpfs size.
+- `AXOLOTL_CONTAINER_CPUS`: CPU quota.
+- `AXOLOTL_CONTAINER_PIDS`: process count limit.
 
 The [larger example](../.envs/.example/large.env) uses eight outputs and a 128 MiB output-byte sum.
 It sets 1 GiB decoded-work and working budgets, a 2 GiB child address-space limit, and a 4 GiB container limit.
@@ -94,6 +94,6 @@ Windows supports functional deadline and process tests. Verify native address-sp
 ## Verify a profile
 
 Run `just test-container` to check the default profile.
-Set `HIRUNE_VERIFY_PROFILE=large` to run the same fixture checks with the larger example.
+Set `AXOLOTL_VERIFY_PROFILE=large` to run the same fixture checks with the larger example.
 CI checks both profiles against the exact release candidate.
 These checks verify configuration, startup, and fixture behavior. They do not establish capacity at the maximum budgets.

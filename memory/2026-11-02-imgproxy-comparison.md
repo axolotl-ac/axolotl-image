@@ -3,7 +3,7 @@
 ## Changes
 
 Record the [complete local comparison](../benchmarks/results/2026-11-02/README.md) and ten raw benchmark reports.
-Compare published Hirune 0.3.0, the 0.4.0 candidate at `ac26bdd892ff25dfbcedafa8fcbcb869b9ea4ffc`, and imgproxy OSS 4.0.20.
+Compare published Axolotl 0.3.0, the 0.4.0 candidate at `ac26bdd892ff25dfbcedafa8fcbcb869b9ea4ffc`, and imgproxy OSS 4.0.20.
 Keep the original baseline and a second baseline control. Preserve both sets of timing observations.
 Add an output-comparison tool that checks retained bytes and measures preview differences against accurate output.
 
@@ -26,9 +26,9 @@ Measured p50 observations include:
 - Four-output photo: repeated 0.3 baseline 278.8 ms, candidate accurate 218.1 ms.
 - Four-output animation: repeated baseline 1121.4 ms, candidate accurate 561.5 ms.
 - Eight-output photo: baseline 3395.1 ms, candidate 2791.9 ms, imgproxy sequential 3414.1 ms.
-- With parallel URLs at logical concurrency one, imgproxy photo took 199.0 ms and Hirune accurate took 217.8 ms.
-- At logical concurrency two, photo throughput was 8.90 units/s for Hirune and 4.35 units/s for imgproxy. That profile used eight imgproxy workers.
-- Preview with parallel URLs: photo took 105.3 ms for Hirune and 89.4 ms for imgproxy; progressive JPEG took 240.3 ms and 303.0 ms respectively.
+- With parallel URLs at logical concurrency one, imgproxy photo took 199.0 ms and Axolotl accurate took 217.8 ms.
+- At logical concurrency two, photo throughput was 8.90 units/s for Axolotl and 4.35 units/s for imgproxy. That profile used eight imgproxy workers.
+- Preview with parallel URLs: photo took 105.3 ms for Axolotl and 89.4 ms for imgproxy; progressive JPEG took 240.3 ms and 303.0 ms respectively.
 
 Single-output progressive and rotated JPEG observations were slower than the repeated baseline.
 CPU frequency, thermal state, and shared-host scheduling were not controlled. Small differences do not establish a universal improvement.
@@ -51,7 +51,7 @@ The report includes later parallel, repeated-baseline, and full-profile observat
 - Those statistics compare decoded opaque sRGB pixels after lossy WebP q85/effort4. They do not rank perceptual quality.
 - `cargo xtask check` passed on Windows with 59 tests. Initial local attempts found new Clippy chunk-API warnings and an unsupported decoder in a new test helper. Both were fixed before the successful complete run.
 - Local Linux runtime checks passed in default and large profiles: 22 HTTP processing cases per profile, non-root UID 65532, read-only root, cleanup, and resource settings.
-- [PR CI run 41388357941](https://github.com/HiruneWorks/hirune-image/actions/runs/41388357941) passed both `verify` and `container`. Linux `verify` passed 60 tests, including resource exhaustion and recovery. Publication was skipped for the branch.
+- [PR CI run 41388357941](https://github.com/axolotl-ac/axolotl-image/actions/runs/41388357941) passed both `verify` and `container`. Linux `verify` passed 60 tests, including resource exhaustion and recovery. Publication was skipped for the branch.
 - Python syntax, output-comparator execution, report consistency assertions, generic-name scans, and `git diff --check` passed.
 - The harness removed its scenario containers and networks. Source downloads and sampled outputs remain ignored under `target/`.
 

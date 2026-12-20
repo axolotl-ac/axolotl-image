@@ -1,4 +1,4 @@
-use hirune_image::{
+use axolotl_image::{
     bootstrap::bootstrap, config::Settings, http::build_router, observability, runtime,
 };
 use tokio_util::sync::CancellationToken;

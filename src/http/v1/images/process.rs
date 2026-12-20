@@ -39,7 +39,7 @@ pub async fn process_image(
         .checked_add(Duration::from_millis(app.settings.limits.deadline_ms))
         .ok_or_else(|| failure(Error::InternalError))?;
     let directory = tempfile::Builder::new()
-        .prefix("hirune-image-")
+        .prefix("axolotl-image-")
         .tempdir_in(&app.settings.temp_root)
         .map_err(|_| failure(Error::ProcessorUnavailable))?;
     let lease = JobLease { directory, permit };

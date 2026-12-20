@@ -30,7 +30,7 @@ FFmpeg is used only by the optional fixture generator. It is not a service depen
 
 Only `animation_policy=preserve` is valid in version 0.3.0.
 The manifest adds the required `animated` fact.
-The obsolete `spool_bytes` field and `HIRUNE_SPOOL_BYTES` setting are removed.
+The obsolete `spool_bytes` field and `AXOLOTL_SPOOL_BYTES` setting are removed.
 Output remains WebP. Original-file storage and serving belong to the caller.
 Static SVG is rasterized when the caller requests a WebP variant.
 

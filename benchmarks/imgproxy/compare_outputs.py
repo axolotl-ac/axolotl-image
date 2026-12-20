@@ -18,7 +18,7 @@ def load(name):
     return report
 
 def rows(report):
-    return {(row['case'], row['outputs']): row for row in report['results'] if row['provider'] == 'hirune'}
+    return {(row['case'], row['outputs']): row for row in report['results'] if row['provider'] == 'axolotl'}
 
 equal = []
 for before, after in [('baseline-accurate', 'candidate-accurate'), ('baseline-full', 'candidate-full')]:
@@ -30,7 +30,7 @@ for before, after in [('baseline-accurate', 'candidate-accurate'), ('baseline-fu
             assert left['sha256'] == right['sha256'], (key, index, left, right)
             payloads = []
             for name, fact in [(before, left), (after, right)]:
-                path = root / f'{name}-outputs' / f'hirune-{key[1]}' / f'{key[0]}-{index}.webp'
+                path = root / f'{name}-outputs' / f'axolotl-{key[1]}' / f'{key[0]}-{index}.webp'
                 payload = path.read_bytes()
                 assert hashlib.sha256(payload).hexdigest() == fact['sha256']
                 payloads.append(payload)
@@ -43,7 +43,7 @@ quality = []
 for key, row in preview.items():
     assert row['source_sha256'] == accurate[key]['source_sha256']
     for index, fact in enumerate(row['output_facts']):
-        paths = [root / f'{name}-outputs' / f'hirune-{key[1]}' / f'{key[0]}-{index}.webp'
+        paths = [root / f'{name}-outputs' / f'axolotl-{key[1]}' / f'{key[0]}-{index}.webp'
                  for name in ['candidate-accurate', 'candidate-preview']]
         images = []
         for path, expected in zip(paths, [accurate[key]['output_facts'][index], fact], strict=True):
@@ -65,7 +65,7 @@ for key, row in preview.items():
 result = {'pillow': __version__, 'accurate_byte_identical_outputs': equal,
           'preview_comparisons': quality,
           'scope': 'First measured output sample for each size. JPEG outputs are opaque. RGB statistics use decoded sRGB code values.',
-          'limits': 'PSNR compares preview with the accurate Hirune output at lossy WebP q85/effort4. This is neither a perceptual quality ranking nor an image-fidelity threshold.'}
+          'limits': 'PSNR compares preview with the accurate Axolotl output at lossy WebP q85/effort4. This is neither a perceptual quality ranking nor an image-fidelity threshold.'}
 (root / 'quality-comparison.json').write_text(json.dumps(result, indent=2) + '\n')
 scores = [q['rgb_psnr_db'] for q in quality if q['rgb_psnr_db'] is not None]
 print(json.dumps({'accurate_byte_identical_outputs': len(equal), 'preview_samples': len(quality),

@@ -87,8 +87,8 @@ def delays(data):
 
 def inspect_output(data, provider):
     # imgproxy can emit generated EXIF even with source metadata stripping enabled.
-    # Inspect its original pixels separately; do not apply Hirune's metadata-free contract to it.
-    if provider == "hirune":
+    # Inspect its original pixels separately; do not apply Axolotl's metadata-free contract to it.
+    if provider == "axolotl":
         return inspect_webp(data), []
     assert data[:4] == b"RIFF" and data[8:12] == b"WEBP"
     assert len(data) == int.from_bytes(data[4:8], "little") + 8
@@ -144,7 +144,7 @@ def measure(args):
     def send(_):
         started = time.perf_counter()
         try:
-            if args.provider == "hirune":
+            if args.provider == "axolotl":
                 payloads = [processing_fetch(args.base + "/v1/images/process", body, f"multipart/form-data; boundary={boundary}")]
             elif args.fanout == "parallel":
                 with ThreadPoolExecutor(max_workers=len(urls)) as pool:
@@ -172,7 +172,7 @@ def measure(args):
             errors.append(result["error"])
             continue
         try:
-            if args.provider == "hirune":
+            if args.provider == "axolotl":
                 verify(result["payloads"][0], source, raw_recipe)
                 from email.parser import BytesParser
                 import email.policy
@@ -235,7 +235,7 @@ def measure(args):
         "latency_ms": {"p50": statistics.median(times) if times else None,
                        "p95": times[math.ceil(len(times) * .95) - 1] if len(times) >= 20 else None},
         "latencies_ms": times,
-        "planned_http_processing_requests": args.iterations * (1 if args.provider == "hirune" else len(urls)),
+        "planned_http_processing_requests": args.iterations * (1 if args.provider == "axolotl" else len(urls)),
         "http_processing_requests": attempts,
         "origin": origin, "output_facts": output_facts}))
 
@@ -245,7 +245,7 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=("serve", "measure"))
     parser.add_argument("--fixtures", type=Path, default=Path("/fixtures"))
     parser.add_argument("--case", required=True)
-    parser.add_argument("--provider", choices=("hirune", "imgproxy"))
+    parser.add_argument("--provider", choices=("axolotl", "imgproxy"))
     parser.add_argument("--base", default="http://bench-service:8080")
     parser.add_argument("--iterations", type=int, default=20)
     parser.add_argument("--outputs", type=int, choices=(1, 4, 8), default=1)

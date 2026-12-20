@@ -35,11 +35,11 @@ fn main() {
         );
         digest.update(fs::read(path).expect("source"));
     }
-    println!("cargo:rerun-if-env-changed=HIRUNE_BUILD_ID");
+    println!("cargo:rerun-if-env-changed=AXOLOTL_BUILD_ID");
     let fingerprint = digest
         .finalize()
         .iter()
         .map(|byte| format!("{byte:02x}"))
         .collect::<String>();
-    println!("cargo:rustc-env=HIRUNE_SOURCE_FINGERPRINT={fingerprint}");
+    println!("cargo:rustc-env=AXOLOTL_SOURCE_FINGERPRINT={fingerprint}");
 }

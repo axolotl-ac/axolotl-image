@@ -34,7 +34,7 @@
 
 ## Validation
 
-- [Actions run 42863275118](https://github.com/HiruneWorks/hirune-image/actions/runs/42863275118)
+- [Actions run 42863275118](https://github.com/axolotl-ac/axolotl-image/actions/runs/42863275118)
   passed code checks, the AMD64 container, ARM64 cross-build and native ARM64
   default/large processing profiles. Automatic branch publication was skipped.
 - Runtime source paths and locked dependencies match `v0.4.1` exactly.

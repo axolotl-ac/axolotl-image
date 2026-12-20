@@ -45,7 +45,7 @@ export async function processImage(source, rawRecipe) {
       .webp({ lossless: encoding.mode === "lossless", quality: encoding.quality ?? 75, effort: encoding.effort,
         alphaQuality: 100, exact: true, ...(pages > 1 ? { loop: sourceFacts.loop_count, delay: metadata.delay } : {}) }).toBuffer();
     const actual = await sharp(buffer, { animated: true }).metadata();
-    // Decode all output pixels for verification, as Hirune does. Metadata and hash checks are separate.
+    // Decode all output pixels for verification, as Axolotl does. Metadata and hash checks are separate.
     await sharp(buffer, { animated: true }).raw().toBuffer();
     const outputFacts = facts(actual);
     if (outputFacts.width !== width || outputFacts.height !== height || outputFacts.duration_ms !== sourceFacts.duration_ms || outputFacts.loop_count !== sourceFacts.loop_count) throw new Error("output verification failed: " + JSON.stringify({ sourceFacts, outputFacts, expected: [width, height], raw: info }));

@@ -18,7 +18,7 @@ Only the publication job has `packages: write`. It uses the automatic workflow t
 The workflow records the registry digest.
 
 At this milestone, production Compose pulled `ghcr.io/hiruneworks/hirune-image:0.1.0` by default.
-Operators can select another version or digest with `HIRUNE_IMAGE`.
+Operators can select another version or digest with `AXOLOTL_IMAGE`.
 The local Compose override builds from source with the same runtime restrictions.
 Updated the release and deployment documents.
 Corrected the reported direct dependency to moxcms 0.9.1 after the user's dependency update.

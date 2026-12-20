@@ -184,8 +184,8 @@ Native allocations have a separate Linux address-space and CPU limit.
 The pixel plan does not measure total library allocations.
 Decoded work bytes limit cumulative processing work. They do not mean that all raw frames occupy RAM.
 Compressed muxes for all requested sizes remain in memory until the source finishes.
-`HIRUNE_SPOOL_BYTES` and the `spool_bytes` field were removed in version 0.3.0.
-`HIRUNE_CHILD_CPU_SECONDS` sets CPU time independently of the wall deadline.
+`AXOLOTL_SPOOL_BYTES` and the `spool_bytes` field were removed in version 0.3.0.
+`AXOLOTL_CHILD_CPU_SECONDS` sets CPU time independently of the wall deadline.
 
 `GET /v1/capabilities` reports active settings and fixed codec limits.
 The independent response verifier accepts a capabilities snapshot with `--limits`.

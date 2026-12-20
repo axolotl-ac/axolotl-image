@@ -1,6 +1,6 @@
 # Architecture
 
-Hirune Image is a stateless service. Each processing request returns its outputs synchronously.
+Axolotl Image is a stateless service. Each processing request returns its outputs synchronously.
 The root crate owns configuration, startup, routes, request supervision, and shutdown.
 The application crate owns recipes, facts, validation, planning, budgets, and typed errors. It has no HTTP dependency.
 The image-codec crate owns decoding, color conversion, resizing, encoding, verification, and all unsafe bindings.

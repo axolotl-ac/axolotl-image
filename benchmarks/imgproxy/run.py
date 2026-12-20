@@ -1,4 +1,4 @@
-"""Compare existing Hirune and imgproxy images under identical container limits."""
+"""Compare existing Axolotl and imgproxy images under identical container limits."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,7 @@ import urllib.request
 import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
-CLIENT = "hirune-imgproxy-benchmark-client:local"
+CLIENT = "axolotl-imgproxy-benchmark-client:local"
 IMGPROXY = "ghcr.io/imgproxy/imgproxy@sha256:f5db62d528ab08e7b12f14e759fd7d62c09aeabf2e629d0e2a3963da692d0130"
 PHOTO = "https://images-assets.nasa.gov/image/iss043e000030/iss043e000030~orig.jpg"
 
@@ -37,9 +37,9 @@ def cpu(name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hirune-image", required=True)
+    parser.add_argument("--axolotl-image", required=True)
     parser.add_argument("--imgproxy-image", default=IMGPROXY)
-    parser.add_argument("--providers", nargs="+", choices=("hirune", "imgproxy"), default=["hirune", "imgproxy"])
+    parser.add_argument("--providers", nargs="+", choices=("axolotl", "imgproxy"), default=["axolotl", "imgproxy"])
     parser.add_argument("--cases", nargs="+", choices=("photo", "progressive", "rotated", "alpha", "animation"),
                         default=["photo", "progressive", "rotated", "alpha", "animation"])
     parser.add_argument("--outputs", nargs="+", type=int, choices=(1, 4, 8))
@@ -77,7 +77,7 @@ def main():
                   "--mount", f"type=bind,source={args.fixtures},target=/fixtures", CLIENT,
                   "python", "benchmarks/imgproxy/fixtures.py", "/fixtures"), flush=True)
     fixture_info = json.loads((args.fixtures / "manifest.json").read_text())
-    images = {"hirune": args.hirune_image, "imgproxy": args.imgproxy_image}
+    images = {"axolotl": args.axolotl_image, "imgproxy": args.imgproxy_image}
     image_ids = {name: ensure_image(images[name]) for name in args.providers}
     info = json.loads(run("docker", "info", "--format", "{{json .}}"))
     report = {"schema_version": 1, "host": platform.platform(), "docker": info["ServerVersion"],
@@ -88,11 +88,11 @@ def main():
               "settings": vars(args) | {"fixtures": str(args.fixtures), "output": str(args.output)},
               "cpu_scope": "service cgroup delta after warmup through batch-complete handshake, before client validation; excludes origin and client",
               "memory_scope": "fresh service cgroup peak including startup, warmup, measurement, tmpfs and cgroup probes",
-              "limits": ["different resize filters and native codecs", "Hirune verifies outputs inside the service",
+              "limits": ["different resize filters and native codecs", "Axolotl verifies outputs inside the service",
                          "imgproxy fetches the source for each output URL", "same quality is not equal perceptual quality",
                          "origin and client resource use is excluded from service counters"],
               "order": "alternate provider order for successive case/output pairs", "complete": False, "results": []}
-    network = "hirune-imgproxy-bench-" + uuid.uuid4().hex[:12]
+    network = "axolotl-imgproxy-bench-" + uuid.uuid4().hex[:12]
     service, client = network + "-service", network + "-client"
     run("docker", "network", "create", "--internal", network)
     scenario_number = 0
@@ -105,7 +105,7 @@ def main():
                     row = {"case": case, "outputs": count, "provider": provider, "status": "started"}
                     report["results"].append(row)
                     stage = "start-client"
-                    environment = [f"HIRUNE_CONCURRENCY={args.concurrency}", f"HIRUNE_OUTPUTS={max(args.outputs)}"] if provider == "hirune" else [
+                    environment = [f"AXOLOTL_CONCURRENCY={args.concurrency}", f"AXOLOTL_OUTPUTS={max(args.outputs)}"] if provider == "axolotl" else [
                         f"IMGPROXY_WORKERS={args.concurrency * (count if args.fanout == 'parallel' else 1)}",
                         "IMGPROXY_MAX_ANIMATION_FRAMES=120", "IMGPROXY_MAX_SRC_RESOLUTION=40",
                         "IMGPROXY_MAX_SRC_FILE_SIZE=33554432", "IMGPROXY_MAX_RESULT_DIMENSION=4096",
@@ -128,13 +128,13 @@ def main():
                             "--security-opt", "no-new-privileges:true", "--memory", args.memory,
                             "--memory-swap", args.memory, "--cpus", args.cpus, "--pids-limit", "64",
                             *[part for value in environment for part in ("--env", value)], images[provider])
-                        path = "/health/ready" if provider == "hirune" else "/health"
+                        path = "/health/ready" if provider == "axolotl" else "/health"
                         wait = ("import time,urllib.request\nfor attempt in range(200):\n try:\n"
                                 f"  urllib.request.urlopen('http://bench-service:8080{path}',timeout=2).read(); break\n"
                                 " except OSError: time.sleep(.1)\nelse: raise RuntimeError('service not ready')")
                         run("docker", "exec", client, "python", "-c", wait)
                         service_info = json.loads(run("docker", "exec", client, "python", "-c",
-                            "import urllib.request;print(urllib.request.urlopen('http://bench-service:8080/v1/capabilities').read().decode())")) if provider == "hirune" else {
+                            "import urllib.request;print(urllib.request.urlopen('http://bench-service:8080/v1/capabilities').read().decode())")) if provider == "axolotl" else {
                                 "version": run("docker", "run", "--rm", "--network", "none", images[provider], "imgproxy", "version").strip(),
                                 "native_threads": "1 set by imgproxy v4.0.20 vips.Init outside Lambda",
                                 "libvips_operation_cache": "disabled by imgproxy v4.0.20 vips.Init"}

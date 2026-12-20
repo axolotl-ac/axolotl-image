@@ -10,7 +10,7 @@ Use the [imgproxy benchmark](../benchmarks/imgproxy/README.md) to compare comple
 Its workloads include an 11.2 MP photo, progressive and EXIF JPEG variants, transparent PNG, and 60-frame animation.
 The tool measures one, four, or eight requested sizes per source. It retains raw latencies, service CPU deltas, cgroup memory peaks, output facts, and origin traffic.
 It validates the outputs outside the measured batch.
-The experiment compares the real service interfaces. It does not add Hirune's internal verification or manifest generation to imgproxy.
+The experiment compares the real service interfaces. It does not add Axolotl's internal verification or manifest generation to imgproxy.
 See the [2026-11-02 comparison](../benchmarks/results/2026-11-02/README.md) for results, repeated baseline controls, parallel fanout, and measurement limits.
 
 ## Rust components
@@ -44,7 +44,7 @@ Alternatively, run `just bench-services --iterations 30` to select the platform'
 For a short tool check, use `--iterations 3 --warmup 1`.
 Use `--skip-build` to reuse the named local benchmark images. The report records their image IDs.
 
-By default, the tool builds Hirune's production Dockerfile and the Sharp benchmark Dockerfile.
+By default, the tool builds Axolotl's production Dockerfile and the Sharp benchmark Dockerfile.
 The Sharp image uses its committed npm lockfile. Only that image needs Node and npm.
 The production service image has no JavaScript runtime or Sharp dependency.
 
@@ -92,13 +92,13 @@ The Sharp baseline checks source headers and decodes the source pixels once into
 For each output, it resizes, encodes, and fully decodes the result for verification.
 It then produces SHA-256 bindings, a manifest, and a multipart response.
 The Sharp baseline holds the decoded RGBA frame stack in process RAM.
-Hirune 0.3.0 uses a supervised child and processes each display frame through all output sizes without RGBA files.
+Axolotl 0.3.0 uses a supervised child and processes each display frame through all output sizes without RGBA files.
 Older recorded runs used a frame spool. Their results do not measure the current pipeline.
 
 The baseline is a performance tool for trusted fixtures.
 It does not implement the service's full policy for hostile input, admission cancellation, or child process isolation.
 
-The resize filters differ: Sharp uses Lanczos3; Hirune uses an area filter in linear light with premultiplied alpha.
+The resize filters differ: Sharp uses Lanczos3; Axolotl uses an area filter in linear light with premultiplied alpha.
 The services also use different color engines, WebP versions, and animation optimizations.
 Sharp can combine frames. The report records actual frame counts, cycle durations, and loops to show this difference.
 Equal quality settings do not establish equal perceptual quality.

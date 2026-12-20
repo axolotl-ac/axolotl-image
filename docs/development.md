@@ -16,7 +16,7 @@ Run the commands below from the repository root.
 | `just test-container` | Build and check the Linux image with production restrictions. |
 | `just test-resources` | On Linux, test address-space and CPU exhaustion, child exit, and the next request. |
 | `just bench` | Run release-mode Criterion component benchmarks. |
-| `just bench-services` | Compare Hirune and Sharp with the same Docker resource limits. |
+| `just bench-services` | Compare Axolotl and Sharp with the same Docker resource limits. |
 
 Configure environment variables explicitly. See the [.envs examples](../.envs/README.md).
 Git ignores directories that contain actual environment settings.

@@ -21,8 +21,8 @@ pub fn processor_info() -> ProcessorInfo {
             version: env!("CARGO_PKG_VERSION").into(),
             build_id: format!(
                 "{}:{}",
-                option_env!("HIRUNE_BUILD_ID").unwrap_or("development"),
-                env!("HIRUNE_SOURCE_FINGERPRINT")
+                option_env!("AXOLOTL_BUILD_ID").unwrap_or("development"),
+                env!("AXOLOTL_SOURCE_FINGERPRINT")
             ),
             pipeline_version: "4-png-sdr-color-ancillary-recovery".into(),
             image: "0.25.10".into(),

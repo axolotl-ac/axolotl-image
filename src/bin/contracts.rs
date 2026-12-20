@@ -1,6 +1,6 @@
 fn main() -> anyhow::Result<()> {
     let check = std::env::args().any(|s| s == "--check");
-    for (path, value) in hirune_image::contracts::documents() {
+    for (path, value) in axolotl_image::contracts::documents() {
         let generated = format!("{}\n", serde_json::to_string_pretty(&value)?);
         if check {
             anyhow::ensure!(
